@@ -123,4 +123,4 @@ await browser.type("Name", "Max McMan", "topLeft");
 Please refer to the documentation for the full API reference. [API Reference](https://kogiqa.com/sdks/javascript/api-reference)
 
 ---
-Made with ❤️ by [atagon GmbH](https://www.atagon.com) © 2025
+Made with ❤️ by [atagon GmbH](https://www.atagon.com) © 2026
