@@ -1,8 +1,11 @@
 # kogiQA javascript SDK
 
 ---
+[![npm version](https://img.shields.io/npm/v/kogi.svg)](https://www.npmjs.com/package/kogi)
+[![npm downloads](https://img.shields.io/npm/dt/kogi.svg)](https://www.npmjs.com/package/kogi)
+[![license](https://img.shields.io/npm/l/kogi.svg)](https://www.npmjs.com/package/kogi)
 
-### [👉 kogiQA Docs](https://kogiqa.com/sdks/javascript)
+### [👉 kogiQA Docs](https://kogiqa.com/docs/sdks/javascript/api-reference)
 
 
 
