@@ -1,0 +1,25 @@
+{
+  "name": "kogi",
+  "version": "1.7.1313",
+  "description": "",
+  "type": "module",
+  "main": "index.js",
+  "types": "./types/index.d.ts",
+  "license": "MIT",
+  "repository": "atagon-GmbH/kogi",
+  "engines": {
+    "node": ">=20.0"
+  },
+  "scripts": {
+    "postinstall": "node postInstall.js",
+    "publishNew": "npm run build:types && npm publish",
+    "build:types": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "^24.8.1",
+    "@types/ws": "^8.18.1"
+  },
+  "dependencies": {
+    "ws": "^8.19.0"
+  }
+}

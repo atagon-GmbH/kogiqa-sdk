@@ -1,0 +1,41 @@
+{
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "allowJs": true,
+    "checkJs": true,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "outDir": "./types",
+    "moduleResolution": "nodenext",
+    "target": "es2024",
+    "module": "nodenext",
+    "lib": [
+      "ES2022",
+      "DOM"
+    ],
+
+    "strict": false,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitAny": false,
+    "allowSyntheticDefaultImports": true,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false
+  },
+  "include": [
+    "/**/*",
+    "global.d.ts"
+  ],
+  "exclude": [
+    "node_modules/**/**",
+    ".pnpm",
+    "**/*.test.js",
+    "types",
+    "SharedLibraries",
+    "Library",
+    "out/**/**",
+    "Tests/**/public/**/*",
+    "Tests",
+    "generated",
+    "storage"
+  ]
+}
