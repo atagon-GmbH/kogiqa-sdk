@@ -310,17 +310,28 @@ const Helper = function () {
             throw new Error(`Unsupported platform: ${platform}`);
         }
 
-        return `${url}/kogiQA-${version}-${archPart}-${osPart}.zip`;
+        // Dedicated portable ZIP created by desktop-client/deploy.js. This is a
+        // production build, independent of electron-builder's updater ZIPs.
+        return `${url}/kogiqa-${archPart}-${osPart}-portable.zip`;
     }
 
     function getAppBinPath(extractedPath) {
         if (process.platform === "darwin") {
             return path.join(extractedPath, "kogiQA.app", "Contents", "MacOS", "kogiQA");
-        } else if (process.platform === "win32") {
-            return path.join(extractedPath, "kogiQA.exe");
-        } else {
-            return path.join(extractedPath, "kogiQA");
         }
+
+        const candidates = process.platform === "win32"
+            ? ["kogiQA.exe", "kogi-qa.exe"]
+            : ["kogiQA", "kogi-qa"];
+
+        for (const name of candidates) {
+            const candidatePath = path.join(extractedPath, name);
+            if (fs.existsSync(candidatePath)) {
+                return candidatePath;
+            }
+        }
+
+        return path.join(extractedPath, candidates[0]);
     }
 
     function extractZip(zipPath, extractedPath) {

@@ -16,7 +16,8 @@ import {pipeline} from "stream/promises";
 import Helper from "./Helper.js";
 import {appVersion, baseDirname, baseURL, extractedPath, installedVersionFile} from "./config.js";
 
-const zipPath = path.join(baseDirname, "kogiqa.zip");
+const installStamp = `${appVersion}-zip`;
+const archivePath = path.join(baseDirname, "kogiqa.zip");
 const tmpExtractPath = `${extractedPath}.tmp`;
 
 
@@ -30,7 +31,7 @@ function getInstalledVersion() {
 
 
 export function isBinaryUpToDate() {
-    return fs.existsSync(Helper.getAppBinPath(extractedPath)) && getInstalledVersion() === appVersion;
+    return fs.existsSync(Helper.getAppBinPath(extractedPath)) && getInstalledVersion() === installStamp;
 }
 
 
@@ -58,18 +59,18 @@ async function downloadBinary() {
             process.stderr.write(`\r[kogi] Downloading... ${progress}`);
         });
 
-        await pipeline(body, fs.createWriteStream(zipPath));
+        await pipeline(body, fs.createWriteStream(archivePath));
         console.error('\n[kogi] Download complete.');
 
         // Extract to a temporary directory and swap it into place only once a
         // valid binary is confirmed, so a failed download can never destroy an
         // existing working installation.
-        Helper.extractZip(zipPath, tmpExtractPath);
+        Helper.extractZip(archivePath, tmpExtractPath);
 
         const tmpBinPath = Helper.getAppBinPath(tmpExtractPath);
         if (!fs.existsSync(tmpBinPath)) {
             throw new Error(
-                `Expected binary not found at ${tmpBinPath}. Check the zip's internal folder structure.`
+                `Expected binary not found at ${tmpBinPath}. Check the archive's internal folder structure.`
             );
         }
 
@@ -79,7 +80,7 @@ async function downloadBinary() {
 
         fs.rmSync(extractedPath, {recursive: true, force: true});
         fs.renameSync(tmpExtractPath, extractedPath);
-        fs.writeFileSync(installedVersionFile, appVersion);
+        fs.writeFileSync(installedVersionFile, installStamp);
 
         Helper.restoreOwnership(baseDirname);
 
@@ -88,7 +89,7 @@ async function downloadBinary() {
         fs.rmSync(tmpExtractPath, {recursive: true, force: true});
         throw error;
     } finally {
-        fs.rmSync(zipPath, {force: true});
+        fs.rmSync(archivePath, {force: true});
     }
 }
 
@@ -99,8 +100,8 @@ export async function ensureBinary() {
     }
 
     const installedVersion = getInstalledVersion();
-    if (installedVersion && installedVersion !== appVersion) {
-        console.log(`[kogi] App version changed (${installedVersion} -> ${appVersion}). Reinstalling...`);
+    if (installedVersion && installedVersion !== installStamp) {
+        console.log(`[kogi] App version changed (${installedVersion} -> ${installStamp}). Reinstalling...`);
     }
 
     await downloadBinary();

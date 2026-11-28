@@ -16,6 +16,16 @@ npm install kogi
 
 ---
 
+## 🖥️ Launch the desktop client
+
+```bash
+npx kogi
+```
+
+Downloads the kogiQA desktop client (if needed) and opens it.
+
+---
+
 ## 🔐 Authentication
 
 To use kogi, you need an API access token from your account.

@@ -15,8 +15,6 @@ import {ensureBinary} from "./downloadBinary.js";
 try {
     await ensureBinary();
 } catch (error) {
-    // Do not break `npm install` when the download fails. The binary is
-    // downloaded automatically again the next time local mode is started.
     console.log("[kogi] Could not download the app during install. It will be retried when local mode starts.");
     console.log(error);
 }

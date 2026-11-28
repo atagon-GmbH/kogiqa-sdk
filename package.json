@@ -1,12 +1,15 @@
 {
   "name": "kogi",
-  "version": "1.7.1313",
+  "version": "1.7.1332",
   "description": "",
   "type": "module",
   "main": "index.js",
   "types": "./types/index.d.ts",
+  "bin": {
+    "kogi": "./cli.js"
+  },
   "license": "MIT",
-  "repository": "atagon-GmbH/kogi",
+  "repository": "atagon-GmbH/kogiqa-sdk",
   "engines": {
     "node": ">=20.0"
   },
@@ -20,6 +23,6 @@
     "@types/ws": "^8.18.1"
   },
   "dependencies": {
-    "ws": "^8.19.0"
+    "ws": "^8.23.0"
   }
 }
