@@ -13,7 +13,7 @@ import os from "os";
 import path from "path";
 
 export const appVersion = "0.5.1240";
-export const baseURL = "https://updater.kogiqa.com/release";
+export const baseURL = "https://github.com/atagon-GmbH/kogiqa-sdk/releases/download";
 
 export const baseDirname = path.join(os.homedir(), ".kogiqa-sdk");
 export const extractedPath = path.join(baseDirname, "kogiqa-extracted");

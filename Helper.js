@@ -310,9 +310,7 @@ const Helper = function () {
             throw new Error(`Unsupported platform: ${platform}`);
         }
 
-        // Dedicated portable ZIP created by desktop-client/deploy.js. This is a
-        // production build, independent of electron-builder's updater ZIPs.
-        return `${url}/kogiqa-${archPart}-${osPart}-portable.zip`;
+        return `${url}/v${version}/kogiqa-${archPart}-${osPart}-portable.zip`;
     }
 
     function getAppBinPath(extractedPath) {
