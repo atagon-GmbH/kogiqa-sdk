@@ -276,7 +276,12 @@ declare class Browser {
      * @returns {Promise<{success: boolean, trace: {traceEvents: Array}}>}
      * @example const {trace} = await browser.stopTracing()
      */
-    stopTracing(): Promise<any>;
+    stopTracing(): Promise<{
+        success: boolean;
+        trace: {
+            traceEvents: any[];
+        };
+    }>;
     /**
      * This saves the state of the page and checks whether it has changed.
      * @param {string} id
