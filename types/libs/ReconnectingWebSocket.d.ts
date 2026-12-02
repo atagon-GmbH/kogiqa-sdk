@@ -1,4 +1,3 @@
-import WebSocket from 'ws';
 declare class ReconnectingWebSocket {
     url: any;
     debug: any;
@@ -9,18 +8,18 @@ declare class ReconnectingWebSocket {
     maxReconnectAttempts: any;
     binaryType: any;
     reconnectAttempts: number;
-    readyState: 0 | 1 | 3;
-    protocol: string;
+    readyState: any;
+    protocol: any;
     _listeners: {
         open: any[];
         close: any[];
         message: any[];
         error: any[];
     };
-    _ws: WebSocket;
+    _ws: any;
     _forcedClose: boolean;
-    _pingInterval: NodeJS.Timeout;
-    _connectTimeout: NodeJS.Timeout;
+    _pingInterval: number;
+    _connectTimeout: number;
     _closePromise: any;
     constructor(url: any, options?: {});
     open(reconnectAttempt?: boolean): Promise<void>;
@@ -28,7 +27,7 @@ declare class ReconnectingWebSocket {
     _stopPing(): void;
     on(event: any, handler: any): void;
     off(event: any, handler: any): void;
-    send(data: any): void;
+    send(data: any): any;
     close(code: number, reason: any): void;
     refresh(): void;
     _emit(event: any, data: any): void;

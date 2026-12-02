@@ -264,15 +264,19 @@ declare class Browser {
      */
     fuzzing(durationInS: any): Promise<any>;
     /**
-     * Start the CPU profiler (this only works in Chrome and locally).
+     * Starts a Chrome performance trace. Use it to diagnose performance problems and first-load issues
+     * such as first contentful paint (FCP) and largest contentful paint (LCP). Reload the page while
+     * tracing to capture these metrics. Only works in Chrome and locally.
      * @returns {Promise<*>}
+     * @example await browser.startTracing()
      */
-    startProfiler(): Promise<any>;
+    startTracing(): Promise<any>;
     /**
-     * Stops the CPU profiler (this only works in Chrome and locally).
-     * @returns {Promise<*>}
+     * Stops the performance trace and returns the trace JSON, ready to load in the Chrome DevTools Performance panel.
+     * @returns {Promise<{success: boolean, trace: {traceEvents: Array}}>}
+     * @example const {trace} = await browser.stopTracing()
      */
-    stopProfiler(): Promise<any>;
+    stopTracing(): Promise<any>;
     /**
      * This saves the state of the page and checks whether it has changed.
      * @param {string} id

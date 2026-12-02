@@ -14,7 +14,7 @@ declare const Helper: {
     openLiveWindow: (port?: number) => Promise<void>;
     getFirstFreePort: (port: any) => Promise<any>;
     getDownloadUrl: (url: any, version: any) => string;
-    getAppBinPath: (extractedPath: any) => string;
+    getAppBinPath: (extractedPath: any) => any;
     extractZip: (zipPath: any, extractedPath: any) => void;
     restoreOwnership: (targetPath: any) => void;
     checkAuth: (url?: string, accessToken?: string) => Promise<any>;

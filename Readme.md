@@ -1,39 +1,35 @@
-# kogiQA javascript SDK
+# kogiQA JavaScript SDK
 
----
 [![npm version](https://img.shields.io/npm/v/kogi.svg)](https://www.npmjs.com/package/kogi)
 [![npm downloads](https://img.shields.io/npm/dt/kogi.svg)](https://www.npmjs.com/package/kogi)
 [![license](https://img.shields.io/npm/l/kogi.svg)](https://www.npmjs.com/package/kogi)
 
-### [👉 kogiQA Docs](https://kogiqa.com/docs/sdks/javascript/api-reference)
+### [kogiQA docs](https://kogiqa.com/docs/sdks/javascript/api-reference)
 
+Requires [Node.js 20](https://nodejs.org/) or newer.
 
+## Installation
 
-## 📦 Installation
 ```bash
 npm install kogi
 ```
 
----
+The package is published as [`kogi` on npm](https://www.npmjs.com/package/kogi).
 
-## 🖥️ Launch the desktop client
+## Launch the desktop client
 
 ```bash
 npx kogi
 ```
 
-Downloads the kogiQA desktop client (if needed) and opens it.
+Downloads the kogiQA desktop client if needed and opens it.
 
----
+## Authentication
 
-## 🔐 Authentication
+To use kogi you need an API access token from your account. You can find or generate one in the **API Keys**
+settings of the kogi desktop client.
 
-To use kogi, you need an API access token from your account.
-You can find or generate this token in the 'Access' settings in the kogi Desktop client.
-
----
-
-## 🚀 Quick Start
+## Quick start
 
 ```javascript
 import {Browser} from "kogi";
@@ -53,22 +49,19 @@ import {Browser} from "kogi";
 })();
 ```
 
----
-
-## 🧪 Supported Browsers
+## Supported browsers
 
 | Browser | Supported |
 |---------|-----------|
 | Local   | ✅         |
 | Chrome  | ✅         |
+| Edge    | ✅         |
 | Firefox | ✅         |
 | Safari  | ✅         |
 
-> Default browser is `chrome`.
+> The default browser is `chrome`.
 
----
-
-## 📚 API Reference
+## API reference
 
 ### `Browser.start(accessToken, browserType?, sessionName?, sessionId?, backendURL?)`
 
@@ -78,59 +71,53 @@ Starts a new browser session.
 const browser = await Browser.start("your_token", "firefox", "Test Login Flow");
 ```
 
-#### Parameters:
+#### Parameters
 
-- `accessToken`: Your API access token.
-- `browserType`: One of `'chrome' | 'firefox' | 'edge' | 'safari'| 'local'`. Defaults to `"chrome"`.
-- `sessionName`: Optional name for the session.
-- `sessionId`: Optional custom session ID.
-- `backendURL`: Optional custom backend URL.
-
----
+- `accessToken`: your API access token.
+- `browserType`: one of `'chrome' | 'firefox' | 'edge' | 'safari' | 'local'`. Defaults to `"chrome"`.
+- `sessionName`: optional name for the session.
+- `sessionId`: optional custom session ID.
+- `backendURL`: optional custom backend URL.
 
 ### `navigate(url)`
 
-Navigates to a given URL.
+Navigates to a URL.
 
 ```js
 await browser.navigate("https://www.atagon.com");
 ```
 
-> 💡 **Local Development Tip**: If you navigate to a server running on your local machine while using a cloud session, we
-> automatically open a tunnel for the port specified in the URL. If you need additional ports (for example, for a backend
-> API), you can use `exposePorts()` to make them accessible.
-
-
----
+> **Local development tip:** if you navigate to a server on your local machine during a cloud session, we
+> automatically open a tunnel for the port in the URL. If you need more ports, for example for a backend
+> API, use `exposePorts()` to make them accessible.
 
 ### `click(label, position?)`
 
-Clicks on an element by its your description.
+Clicks an element by your description.
 
 ```js
 await browser.click("Save", "top-left");
 ```
 
-#### Positions:
+#### Positions
 
-Supports multiple formats including:
+Several formats are supported, including:
 
 - `"top left"`, `"center"`, `"bottom right"`
 - `"oben links"`, `"unten mitte"` (German)
 - `"arriba izquierda"`, `"abajo centro"` (Spanish)
 - `"haut gauche"`, `"bas centre"` (French)
 
----
-
 ### `type(label, text, position?)`
 
-Types text into an input field based on your description.
+Types text into an input field by your description.
 
 ```js
 await browser.type("Name", "Max McMan", "topLeft");
 ```
 
-Please refer to the documentation for the full API reference. [API Reference](https://kogiqa.com/sdks/javascript/api-reference)
+See the full API reference in the [documentation](https://kogiqa.com/sdks/javascript/api-reference).
 
 ---
-Made with ❤️ by [atagon GmbH](https://www.atagon.com) © 2026
+
+Made by [atagon GmbH](https://www.atagon.com) © 2026

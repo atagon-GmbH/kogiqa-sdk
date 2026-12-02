@@ -485,22 +485,26 @@ class Browser {
     }
 
     /**
-     * Start the CPU profiler (this only works in Chrome and locally).
+     * Starts a Chrome performance trace. Use it to diagnose performance problems and first-load issues
+     * such as first contentful paint (FCP) and largest contentful paint (LCP). Reload the page while
+     * tracing to capture these metrics. Only works in Chrome and locally.
      * @returns {Promise<*>}
+     * @example await browser.startTracing()
      */
-    async startProfiler() {
+    async startTracing() {
         return this.runStep({
-            type: "startProfiler",
+            type: "startTracing",
         })
     }
 
     /**
-     * Stops the CPU profiler (this only works in Chrome and locally).
-     * @returns {Promise<*>}
+     * Stops the performance trace and returns the trace JSON, ready to load in the Chrome DevTools Performance panel.
+     * @returns {Promise<{success: boolean, trace: {traceEvents: Array}}>}
+     * @example const {trace} = await browser.stopTracing()
      */
-    async stopProfiler() {
+    async stopTracing() {
         return this.runStep({
-            type: "stopProfiler",
+            type: "stopTracing",
         })
     }
 
